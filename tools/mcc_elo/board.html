@@ -241,7 +241,7 @@ th.n{text-align:right}
 // Owner 2026-12-03: one shared lineup for the next MCC. Teams live in Supabase (project mcc-teams). Anyone can fill an
 // empty team with 4 players, which locks it; only the admin (password checked in the database) can change set teams,
 // swap players or set ratings. The server loads the lineup with /mcm team import.
-var SB="https://ystogmijufplflrmmcny.supabase.co/rest/v1/", SBKEY="sb_publishable_4jblNixoDbnPNKE9_5GdrQ_eWPeOv4M";
+var SB="https://mnwyuzijcoyklnixjbue.supabase.co/rest/v1/", SBKEY="sb_publishable_RtRLpgYSl0E3yecJKdCNMw_ngu_abeY";
 var TEAMS=["Red","Orange","Yellow","Lime","Green","Cyan","Aqua","Blue","Purple","Pink"];
 var ANIMAL={Red:"Rabbits",Orange:"Ocelots",Yellow:"Yaks",Lime:"Llamas",Green:"Geckos",Cyan:"Coyotes",Aqua:"Axolotls",Blue:"Bats",Purple:"Pandas",Pink:"Parrots"};
 var SIZE=4, ADMIN_MAX=6, NAME_RE=/^[A-Za-z0-9_]{3,16}$/;
@@ -643,12 +643,16 @@ $("addForm").addEventListener("submit",function(ev){ev.preventDefault();
 if(/claude/.test(location.hostname))$("home").removeAttribute("href");
 try{var sp=sessionStorage.getItem("mcc-admin");if(sp)pass=sp}catch(e){}
 fetch("ratings.json").then(function(r){return r.json()}).then(function(d){
-  if(d.model){model.min=d.model.min;model.max=d.model.max;model.new_player=d.model.new_player;model.D=d.model.D}
-  d.players.forEach(function(p,i){rating[p.name]=p.rating;info[p.name]=p;rankOf[p.name]=i+1;canon[key(p.name)]=p.name});
-  lastEvent=d.events&&d.events.length?d.events[d.events.length-1]:null;
-  var lt=d.last_event_teams&&d.last_event_teams.teams,all0=[];if(lt)Object.keys(lt).forEach(function(t){all0=all0.concat(lt[t])});
-  if(all0.length)bench0=all0.reduce(function(a,n){return a+(rating[cn(n)]!=null?rating[cn(n)]:model.new_player)},0)/all0.length;
-  render();refresh();
+  if(d.model){
+    model.min=d.model.min;
+    model.max=d.model.max;
+    model.new_player=d.model.new_player;
+    model.D=d.model.D;
+  }
+
+  render();
+  refresh();
+
   setInterval(function(){if(!document.hidden&&!busy)refresh()},5000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 }).catch(function(e){toast("Could not load ratings.json: "+e)});
