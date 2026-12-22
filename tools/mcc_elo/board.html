@@ -399,7 +399,7 @@ function render(){
   if(!lf.length)lb.appendChild(el("div","none","Nobody is looking for a team right now."));
   lf.forEach(function(n){var r=playerRow(n,false,!isAdm);var x=el("button","del","remove");x.type="button";x.title="Take "+n+" off this list";
     x.onclick=function(ev){ev.stopPropagation();if(!confirm("Take "+n+" off the looking-for-a-team list?"))return;
-      api("rpc/lft_remove",{method:"POST",body:{p_name:n}}).then(function(){toast(n+" taken off the list");return refresh()}).catch(function(e){toast(nice(e))})};
+      rpc("lft_remove",{p_name:n}).then(function(){toast(n+" taken off the list");return refresh()}).catch(function(e){toast(nice(e))})};
     r.appendChild(x);lb.appendChild(r)});
   // bench
   var bch=$("bench");bch.innerHTML="";
